@@ -21,7 +21,7 @@ jobs:
       GOPROXY: https://proxy.golang.org|direct
   release-binary:
     name: Release Go Binary
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.runner || 'ubuntu-latest' }}
     needs: build
     strategy:
       fail-fast: false
@@ -59,12 +59,16 @@ jobs:
           goarch: riscv64
         - goos: linux
           goarch: mips64
+          runner: ubuntu-24.04
         - goos: linux
           goarch: mips64le
+          runner: ubuntu-24.04
         - goos: linux
           goarch: mipsle
+          runner: ubuntu-24.04
         - goos: linux
           goarch: mips
+          runner: ubuntu-24.04
         - goos: linux
           goarch: ppc64
         - goos: linux
